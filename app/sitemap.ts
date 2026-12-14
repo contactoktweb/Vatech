@@ -20,7 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: now,
     changeFrequency: "monthly",
     priority: product.isComingSoon ? 0.6 : 0.8,
-    images: [absoluteUrl(product.heroImage.local)],
+    // Next.js no escapa las URL de imágenes: un «&» sin escapar deja el XML inválido
+    images: [absoluteUrl(product.heroImage.local).replace(/&/g, "&amp;")],
   }));
   return [...pages, ...products];
 }
