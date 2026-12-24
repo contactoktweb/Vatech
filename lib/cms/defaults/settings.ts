@@ -64,6 +64,7 @@ export const defaultSettings: SiteSettings = {
     },
   ],
   headerCta: { label: "Cotizar", href: "/#contact" },
+  storeCta: { label: "Tienda", href: "https://vatech-store.vercel.app" },
   whatsappButtonLabel: "WhatsApp VATECH",
   footer: {
     tagline: "Tecnología de vanguardia en imagenología dental.",

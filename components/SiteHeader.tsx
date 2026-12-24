@@ -19,7 +19,7 @@ export default function SiteHeader({ solid }: { solid?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const { navigation: menu, logos, headerCta, siteName } = useSiteSettings();
+  const { navigation: menu, logos, headerCta, storeCta, siteName } = useSiteSettings();
 
   const isDetailPage = Boolean(pathname && pathname.startsWith("/productos/") && pathname !== "/productos");
   const isSolid = Boolean(solid || isDetailPage);
@@ -64,7 +64,10 @@ export default function SiteHeader({ solid }: { solid?: boolean }) {
           ) : <SmartLink href={group.href} key={group.label}>{group.label}</SmartLink>)}
         </nav>
 
-        <a href={headerCta.href} className="header-cta">{headerCta.label} <span className="arrow">→</span></a>
+        <div className="header-actions">
+          <a href={storeCta.href} className="header-store">{storeCta.label} <span aria-hidden="true">↗</span></a>
+          <a href={headerCta.href} className="header-cta">{headerCta.label} <span className="arrow">→</span></a>
+        </div>
         <button className={`menu-button ${menuOpen ? "active" : ""}`} onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen}>
           <span /><span />
         </button>
@@ -82,6 +85,9 @@ export default function SiteHeader({ solid }: { solid?: boolean }) {
               </div> : null}
             </section>
           ))}
+          <section className="mobile-menu-group">
+            <a href={storeCta.href} className="mobile-parent" onClick={() => setMenuOpen(false)}><span>{String(menu.length + 1).padStart(2,"0")}</span>{storeCta.label}</a>
+          </section>
         </div>
       </aside>
     </>
