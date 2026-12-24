@@ -70,6 +70,7 @@ export const siteSettings = defineType({
       ],
     }),
     link("headerCta", "Botón del menú (Cotizar)", { group: "menu" }),
+    link("storeCta", "Botón de la tienda (VATECH Store)", { group: "menu", description: "Lleva a la tienda de accesorios. Si se deja vacío, usa el enlace original." }),
     str("whatsappButtonLabel", "Texto del botón flotante de WhatsApp", { group: "menu" }),
 
     section(

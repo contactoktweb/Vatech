@@ -31,6 +31,8 @@ export type SiteSettings = {
   social: { platform: SocialPlatform; url: string }[];
   navigation: NavGroup[];
   headerCta: CmsLink;
+  /** Botón que lleva a VATECH Store Colombia. */
+  storeCta: CmsLink;
   whatsappButtonLabel: string;
   footer: {
     tagline: string;
